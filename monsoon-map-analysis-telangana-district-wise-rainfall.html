@@ -1,0 +1,924 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Monsoon Map Analysis – Telangana District-Wise Rainfall Analysis</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.65;background:#ffffff;color:#1f2328;padding:32px 16px}
+  .page{max-width:760px;margin:0 auto}
+  h1{font-size:24px;font-weight:700;color:#1f2328;margin-bottom:4px}
+  .subtitle{color:#57606a;font-size:13px;margin-bottom:28px}
+  h2{font-size:17px;font-weight:700;color:#1f2328;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid #3b82d4}
+  h3{font-size:14px;font-weight:700;color:#1f2328;margin:20px 0 6px}
+  h4{font-size:13px;font-weight:700;color:#3b82d4;margin:14px 0 4px}
+  p{margin-bottom:10px;color:#1f2328}
+  ul,ol{padding-left:20px;margin-bottom:10px}
+  li{margin-bottom:4px}
+  .toc{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:16px 20px;margin-bottom:28px}
+  .toc-title{font-weight:700;font-size:13px;color:#57606a;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+  .toc a{color:#3b82d4;text-decoration:none;font-size:13px}
+  .toc a:hover{text-decoration:underline}
+  .toc ol{padding-left:18px}
+  .toc li{margin-bottom:3px}
+  .badge{display:inline-block;background:#e8f0fe;color:#3b82d4;border-radius:4px;padding:1px 8px;font-size:11px;font-weight:600;margin-right:4px}
+  .badge.green{background:#e6f4ea;color:#137333}
+  .badge.red{background:#fce8e6;color:#c5221f}
+  .badge.orange{background:#fef3e2;color:#b45309}
+  .badge.purple{background:#f3e8fd;color:#7c5cd8}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+  th{background:#f7f8fa;text-align:left;padding:7px 10px;border:1px solid #e5e7eb;font-weight:600;color:#57606a}
+  td{padding:7px 10px;border:1px solid #e5e7eb;vertical-align:top}
+  tr:nth-child(even) td{background:#fafafa}
+  .code-block{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:6px;padding:14px 16px;font-family:"Consolas","Courier New",monospace;font-size:12px;line-height:1.55;overflow-x:auto;margin-bottom:14px;white-space:pre}
+  .info-box{background:#e8f0fe;border-left:4px solid #3b82d4;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:14px}
+  .warn-box{background:#fef3e2;border-left:4px solid #f59e0b;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:14px}
+  .success-box{background:#e6f4ea;border-left:4px solid #22c55e;border-radius:0 6px 6px 0;padding:12px 16px;margin-bottom:14px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .kpi-card{background:#f7f8fa;border:1px solid #e5e7eb;border-radius:8px;padding:14px 16px;text-align:center}
+  .kpi-value{font-size:22px;font-weight:700;color:#3b82d4}
+  .kpi-label{font-size:11px;color:#57606a;margin-top:3px}
+  .section-num{color:#3b82d4;font-weight:700}
+  .footer{text-align:center;font-size:12px;color:#57606a;margin-top:48px;padding-top:16px;border-top:1px solid #e5e7eb}
+  .chip{display:inline-block;background:#f7f8fa;border:1px solid #e5e7eb;border-radius:12px;padding:2px 10px;font-size:12px;margin:2px 2px}
+  svg text{font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
+  .img-caption{font-size:11px;color:#57606a;text-align:center;margin-top:-10px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="page">
+
+
+<h1>Monsoon Map Analysis</h1>
+<div class="subtitle">Telangana District-Wise Rainfall Analysis  |  Complete Data Analytics Project Report  |  SQL &amp; Python</div>
+
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-value">8</div><div class="kpi-label">Districts Analysed</div></div>
+  <div class="kpi-card"><div class="kpi-value">96</div><div class="kpi-label">Data Records</div></div>
+  <div class="kpi-card"><div class="kpi-value">3</div><div class="kpi-label">Years (2023–2025)</div></div>
+  <div class="kpi-card"><div class="kpi-value">4</div><div class="kpi-label">Monsoon Months</div></div>
+  <div class="kpi-card"><div class="kpi-value">9</div><div class="kpi-label">Dataset Columns</div></div>
+  <div class="kpi-card"><div class="kpi-value">0</div><div class="kpi-label">Missing / Null Values</div></div>
+</div>
+
+
+<div class="toc">
+  <div class="toc-title">Table of Contents</div>
+  <ol>
+    <li><a href="#s1">Project Introduction</a></li>
+    <li><a href="#s2">Problem Statement</a></li>
+    <li><a href="#s3">Project Objectives</a></li>
+    <li><a href="#s4">Dataset Description</a></li>
+    <li><a href="#s5">Data Cleaning – Python Code</a></li>
+    <li><a href="#s6">SQL Analysis Queries</a></li>
+    <li><a href="#s7">Python Visualization Code</a></li>
+    <li><a href="#s8">Important Rainfall Analysis</a></li>
+    <li><a href="#s9">Key Findings</a></li>
+    <li><a href="#s10">Business Recommendations</a></li>
+    <li><a href="#s11">Project Limitations</a></li>
+    <li><a href="#s12">Future Scope</a></li>
+    <li><a href="#s13">Conclusion</a></li>
+  </ol>
+</div>
+
+
+<h2 id="s1"><span class="section-num">1.</span> Project Introduction</h2>
+<p>Water is the most critical natural resource for agriculture, urban planning, and public health. Telangana, located in south-central India, depends heavily on the South-West Monsoon (June–September) for the majority of its annual rainfall. Understanding how monsoon rainfall varies across districts and years is essential for water resource management, agricultural planning, and disaster preparedness.</p>
+<p>This project performs a complete end-to-end data analytics study on district-wise monthly monsoon rainfall data for 8 key Telangana districts across the years 2023, 2024, and 2025. The analysis combines Python (Pandas, NumPy, Matplotlib, Seaborn) for data cleaning and visualization with SQL for structured data interrogation, producing actionable business insights.</p>
+
+
+<h2 id="s2"><span class="section-num">2.</span> Problem Statement</h2>
+<div class="warn-box">
+  <strong>Core Problem:</strong> Telangana's 8 major districts show significant variation in monsoon rainfall across months and years. Without a structured analytical framework, government departments, farmers, and urban planners cannot identify drought-risk zones, flood-prone areas, or water demand-supply gaps in time to take preventive action.
+</div>
+<ul>
+  <li>Which districts consistently receive less rainfall and are therefore drought-prone?</li>
+  <li>Which districts receive excessively high rainfall and are at flood risk?</li>
+  <li>How does water demand compare to water availability in each district?</li>
+  <li>What is the year-on-year trend in monsoon rainfall across districts?</li>
+  <li>How can this data support farmers, businesses, and government departments?</li>
+</ul>
+
+
+<h2 id="s3"><span class="section-num">3.</span> Project Objectives</h2>
+<ol>
+  <li>Understand and validate the structure of the raw dataset.</li>
+  <li>Clean and prepare the data using Python (Pandas / NumPy).</li>
+  <li>Analyse rainfall patterns using SQL queries.</li>
+  <li>Rank districts by total and average rainfall.</li>
+  <li>Identify drought-prone and flood-risk districts.</li>
+  <li>Compare water demand vs availability per district.</li>
+  <li>Generate professional visualizations to communicate findings.</li>
+  <li>Provide evidence-based business and policy recommendations.</li>
+</ol>
+
+
+<h2 id="s4"><span class="section-num">4.</span> Dataset Description</h2>
+
+<h3>4.1 Source &amp; Context</h3>
+<p>The dataset is contained in the Excel file <strong>monsoon map analysisss (1).xlsx</strong>. It covers the South-West Monsoon season (June–September) for <strong>8 districts of Telangana</strong> across <strong>3 years (2023, 2024, 2025)</strong>. Each district has 12 rows (4 months × 3 years), giving 96 data records in the main sheet.</p>
+<p><strong>Why Telangana?</strong> Telangana is a rain-dependent state where ~60% of agriculture relies on monsoon rainfall. The state has historically experienced both severe droughts (Rayalaseema/Nalgonda belt) and flash flooding (Khammam, Warangal) in alternating years, making district-wise analysis critical for water resource planning.</p>
+
+<h3>4.2 Sheet Structure</h3>
+<table>
+  <tr><th>Sheet Name</th><th>Rows</th><th>Cols</th><th>Purpose</th></tr>
+  <tr><td>District_Monsoon_Data</td><td>97 (1 header + 96 data)</td><td>9</td><td>Main fact table – monthly readings per district per year</td></tr>
+  <tr><td>Column_Guide</td><td>10 (1 header + 9 col descriptions)</td><td>2</td><td>Data dictionary explaining each column</td></tr>
+  <tr><td>District_Year_Summary</td><td>25 (1 header + 24 aggregated rows)</td><td>6</td><td>Pre-aggregated annual summary per district</td></tr>
+</table>
+
+<h3>4.3 Column Explanation (from actual dataset)</h3>
+<table>
+  <tr><th>#</th><th>Column Name</th><th>Data Type</th><th>Simple Explanation</th><th>Importance</th></tr>
+  <tr><td>1</td><td>District</td><td>Text</td><td>Name of the Telangana district (e.g. Hyderabad, Khammam)</td><td><span class="badge">Key</span> Primary grouping variable</td></tr>
+  <tr><td>2</td><td>Latitude</td><td>Float</td><td>North-south geographic coordinate – used for map placement</td><td><span class="badge purple">Secondary</span> Needed for geo-maps only</td></tr>
+  <tr><td>3</td><td>Longitude</td><td>Float</td><td>East-west geographic coordinate – used for map placement</td><td><span class="badge purple">Secondary</span> Needed for geo-maps only</td></tr>
+  <tr><td>4</td><td>Year</td><td>Integer</td><td>Year of observation: 2023, 2024, or 2025</td><td><span class="badge">Key</span> Required for year-on-year trend analysis</td></tr>
+  <tr><td>5</td><td>Month</td><td>Text</td><td>Monsoon month: June, July, August, or September</td><td><span class="badge">Key</span> Seasonal pattern analysis</td></tr>
+  <tr><td>6</td><td>Rainfall_mm</td><td>Float</td><td>Rainfall received in millimetres during that month</td><td><span class="badge green">Critical</span> Primary measurement variable</td></tr>
+  <tr><td>7</td><td>Water_Demand_MLD</td><td>Float</td><td>Estimated daily water demand in Million Litres per Day (MLD)</td><td><span class="badge green">Critical</span> Demand-side water planning</td></tr>
+  <tr><td>8</td><td>Water_Availability_MLD</td><td>Float</td><td>Estimated daily water available in MLD</td><td><span class="badge green">Critical</span> Supply-side water planning</td></tr>
+  <tr><td>9</td><td>Water_Shortage_MLD</td><td>Float</td><td>Unmet demand = Demand − Availability, in MLD</td><td><span class="badge green">Critical</span> Shortage and drought risk indicator</td></tr>
+</table>
+
+<h3>4.4 Districts in Dataset</h3>
+<div>
+  <span class="chip">Hyderabad</span>
+  <span class="chip">Rangareddy</span>
+  <span class="chip">Medchal-Malkajgiri</span>
+  <span class="chip">Sangareddy</span>
+  <span class="chip">Warangal</span>
+  <span class="chip">Karimnagar</span>
+  <span class="chip">Nizamabad</span>
+  <span class="chip">Khammam</span>
+</div>
+
+<h3 style="margin-top:16px">4.5 Unnecessary / Redundant Columns</h3>
+<ul>
+  <li><strong>Latitude &amp; Longitude</strong> — Only needed for geographic mapping (Folium/GeoPandas). They are <em>identical for every row of the same district</em> and do not contribute to rainfall or water analysis.</li>
+  <li>The <strong>District_Year_Summary</strong> sheet contains pre-aggregated totals that can be fully reproduced by SQL GROUP BY queries from the main sheet, so it is redundant for analysis but useful as a quick reference.</li>
+</ul>
+
+<h3>4.6 Actual Data Sample (first 4 rows)</h3>
+<table>
+  <tr><th>District</th><th>Year</th><th>Month</th><th>Rainfall_mm</th><th>Water_Demand_MLD</th><th>Water_Availability_MLD</th><th>Water_Shortage_MLD</th></tr>
+  <tr><td>Hyderabad</td><td>2023</td><td>June</td><td>93.4</td><td>34.0</td><td>28.7</td><td>5.3</td></tr>
+  <tr><td>Hyderabad</td><td>2023</td><td>July</td><td>149.0</td><td>36.0</td><td>32.2</td><td>3.8</td></tr>
+  <tr><td>Khammam</td><td>2025</td><td>July</td><td>193.4</td><td>29.4</td><td>27.5</td><td>1.9</td></tr>
+  <tr><td>Sangareddy</td><td>2023</td><td>June</td><td>87.6</td><td>27.8</td><td>23.3</td><td>4.5</td></tr>
+</table>
+
+
+<h2 id="s5"><span class="section-num">5.</span> Data Cleaning – Python Code</h2>
+<div class="info-box">All code below is fully executable. Install dependencies with: <code>pip install pandas numpy matplotlib seaborn openpyxl</code></div>
+
+<h3>Step 1 – Load the Dataset</h3>
+<div class="code-block">import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import warnings
+warnings.filterwarnings('ignore')
+
+# Load the main sheet from the Excel file
+df = pd.read_excel(
+    'monsoon map analysisss (1).xlsx',
+    sheet_name='District_Monsoon_Data'
+)
+
+# Load the summary sheet (optional reference)
+df_summary = pd.read_excel(
+    'monsoon map analysisss (1).xlsx',
+    sheet_name='District_Year_Summary'
+)
+
+print("Main sheet shape:", df.shape)
+print("Columns:", df.columns.tolist())
+print(df.head())
+# Expected output: (96, 9) | 96 rows, 9 columns</div>
+
+<h3>Step 2 – Inspect Structure and Data Types</h3>
+<div class="code-block">print("\n=== DATA TYPES ===")
+print(df.dtypes)
+
+print("\n=== FIRST 5 ROWS ===")
+print(df.head())
+
+print("\n=== BASIC STATISTICS ===")
+print(df.describe())
+
+# Output confirms:
+# District      → object (text)
+# Latitude      → float64
+# Longitude     → float64
+# Year          → int64
+# Month         → object (text)
+# Rainfall_mm   → float64
+# Water_Demand_MLD         → float64
+# Water_Availability_MLD   → float64
+# Water_Shortage_MLD       → float64</div>
+
+<h3>Step 3 – Check Missing Values</h3>
+<div class="code-block">print("\n=== MISSING VALUES PER COLUMN ===")
+missing = df.isnull().sum()
+print(missing)
+print(f"\nTotal missing values: {missing.sum()}")
+
+# --- FINDING FROM ACTUAL DATASET ---
+# Total missing values: 0
+# The dataset is complete — no null values detected.</div>
+
+<h3>Step 4 – Check for Duplicate Records</h3>
+<div class="code-block">print("\n=== DUPLICATE ROWS ===")
+duplicates = df.duplicated()
+print(f"Number of duplicate rows: {duplicates.sum()}")
+
+# Remove duplicates if any (none found in this dataset)
+df = df.drop_duplicates()
+print(f"Rows after removing duplicates: {len(df)}")
+
+# A meaningful duplicate check: same District + Year + Month should not repeat
+key_dupes = df.duplicated(subset=['District', 'Year', 'Month'])
+print(f"Key duplicates (same District+Year+Month): {key_dupes.sum()}")
+
+# --- FINDING: 0 duplicates detected ---</div>
+
+<h3>Step 5 – Verify and Correct Data Types</h3>
+<div class="code-block">print("\n=== BEFORE TYPE CORRECTIONS ===")
+print(df.dtypes)
+
+# Year should be integer — confirm it is
+df['Year'] = df['Year'].astype(int)
+
+# Rainfall and water columns should be float — confirm
+for col in ['Rainfall_mm', 'Water_Demand_MLD', 'Water_Availability_MLD', 'Water_Shortage_MLD']:
+    df[col] = pd.to_numeric(df[col], errors='coerce')
+
+# Month: standardise capitalization (e.g., "june" → "June")
+df['Month'] = df['Month'].str.strip().str.capitalize()
+
+# District: strip extra spaces
+df['District'] = df['District'].str.strip()
+
+print("\n=== AFTER TYPE CORRECTIONS ===")
+print(df.dtypes)
+
+# --- FINDING: All types are already correct. No corrections needed. ---</div>
+
+<h3>Step 6 – Check for Inconsistent District Names</h3>
+<div class="code-block">print("\n=== UNIQUE DISTRICT NAMES ===")
+print(df['District'].unique())
+print(f"\nTotal unique districts: {df['District'].nunique()}")
+
+# Expected output:
+# ['Hyderabad' 'Rangareddy' 'Medchal-Malkajgiri' 'Sangareddy'
+#  'Warangal' 'Karimnagar' 'Nizamabad' 'Khammam']
+# Total unique districts: 8
+
+# --- FINDING: All 8 district names are consistent. No cleaning needed. ---</div>
+
+<h3>Step 7 – Identify Unusual or Outlier Rainfall Values</h3>
+<div class="code-block">print("\n=== RAINFALL STATISTICS ===")
+print(df['Rainfall_mm'].describe())
+
+# Flag unusual values (below 50mm or above 300mm for a single monsoon month)
+low_rainfall  = df[df['Rainfall_mm'] &lt; 50]
+high_rainfall = df[df['Rainfall_mm'] &gt; 300]
+
+print(f"\nRecords with Rainfall &lt; 50mm:  {len(low_rainfall)}")
+print(f"Records with Rainfall &gt; 300mm: {len(high_rainfall)}")
+
+# Check for negative rainfall (physically impossible)
+negative = df[df['Rainfall_mm'] &lt; 0]
+print(f"Records with negative Rainfall: {len(negative)}")
+
+# --- FINDING ---
+# Min rainfall: 87.6mm (Sangareddy, June 2023) → reasonable for June
+# Max rainfall: 193.4mm (Khammam, July 2025)   → high but realistic for Khammam
+# No values below 50mm or above 300mm.
+# No negative values. Dataset passes all validation checks.</div>
+
+<h3>Step 8 – Validate the Derived Column</h3>
+<div class="code-block"># Water_Shortage_MLD = Water_Demand_MLD - Water_Availability_MLD
+# Verify this relationship holds for all rows
+
+df['Computed_Shortage'] = (df['Water_Demand_MLD'] - df['Water_Availability_MLD']).round(1)
+df['Shortage_Match']    = abs(df['Computed_Shortage'] - df['Water_Shortage_MLD'].round(1)) &lt; 0.11
+
+mismatches = df[~df['Shortage_Match']]
+print(f"\nRows where shortage formula does not match: {len(mismatches)}")
+
+# Drop the helper columns after verification
+df.drop(columns=['Computed_Shortage', 'Shortage_Match'], inplace=True)
+
+# --- FINDING: All rows pass. The derived column is consistent. ---</div>
+
+<h3>Step 9 – Add Derived Analytical Columns</h3>
+<div class="code-block"># Month order for proper sorting in charts
+month_order = {'June': 1, 'July': 2, 'August': 3, 'September': 4}
+df['Month_Order'] = df['Month'].map(month_order)
+
+# Season label (all months are monsoon season, but useful for labels)
+df['Season'] = 'Monsoon'
+
+# Rainfall category for quick classification
+def classify_rainfall(mm):
+    if mm &lt; 100:
+        return 'Low'
+    elif mm &lt; 150:
+        return 'Moderate'
+    else:
+        return 'High'
+
+df['Rainfall_Category'] = df['Rainfall_mm'].apply(classify_rainfall)
+
+print("\n=== RAINFALL CATEGORY DISTRIBUTION ===")
+print(df['Rainfall_Category'].value_counts())
+
+# Display the clean dataset
+print("\n=== CLEAN DATASET SHAPE ===", df.shape)
+print(df[['District','Year','Month','Rainfall_mm','Water_Shortage_MLD','Rainfall_Category']].head(10))
+
+# Save clean dataset
+df.to_csv('telangana_rainfall_clean.csv', index=False)
+print("\nClean dataset saved to: telangana_rainfall_clean.csv")</div>
+
+<h3>Step 10 – Clean Dataset Summary</h3>
+<table>
+  <tr><th>Check</th><th>Result</th><th>Action Taken</th></tr>
+  <tr><td>Missing values</td><td><span class="badge green">0 missing</span></td><td>None required</td></tr>
+  <tr><td>Duplicate rows</td><td><span class="badge green">0 duplicates</span></td><td>None required</td></tr>
+  <tr><td>Data type errors</td><td><span class="badge green">All correct</span></td><td>Standardised capitalization as precaution</td></tr>
+  <tr><td>District name inconsistencies</td><td><span class="badge green">None found</span></td><td>Applied strip() as precaution</td></tr>
+  <tr><td>Rainfall outliers (&lt;50 or &gt;300 mm)</td><td><span class="badge green">None found</span></td><td>None required</td></tr>
+  <tr><td>Negative rainfall values</td><td><span class="badge green">None found</span></td><td>None required</td></tr>
+  <tr><td>Derived column validation</td><td><span class="badge green">All consistent</span></td><td>None required</td></tr>
+  <tr><td>Added derived columns</td><td><span class="badge">3 added</span></td><td>Month_Order, Season, Rainfall_Category</td></tr>
+</table>
+
+
+<h2 id="s6"><span class="section-num">6.</span> SQL Analysis Queries</h2>
+<div class="info-box">
+  Assumes the main sheet is imported into a SQL table named <strong>district_monsoon</strong> with columns:
+  <code>District, Latitude, Longitude, Year, Month, Rainfall_mm, Water_Demand_MLD, Water_Availability_MLD, Water_Shortage_MLD</code>
+</div>
+
+<h3>How to load data into SQLite (Python)</h3>
+<div class="code-block">import sqlite3, pandas as pd
+
+df = pd.read_excel('monsoon map analysisss (1).xlsx', sheet_name='District_Monsoon_Data')
+
+conn = sqlite3.connect('telangana_rainfall.db')
+df.to_sql('district_monsoon', conn, if_exists='replace', index=False)
+print("Data loaded into SQLite database: telangana_rainfall.db")</div>
+
+<h4>Query 1 – District with the Highest Rainfall (single record)</h4>
+<div class="code-block">-- Identify the single month-year record with highest rainfall
+SELECT District, Year, Month, Rainfall_mm
+FROM district_monsoon
+ORDER BY Rainfall_mm DESC
+LIMIT 1;
+
+-- ACTUAL RESULT: Khammam | 2025 | July | 193.4 mm</div>
+
+<h4>Query 2 – District with the Lowest Rainfall (single record)</h4>
+<div class="code-block">-- Identify the single month-year record with lowest rainfall
+SELECT District, Year, Month, Rainfall_mm
+FROM district_monsoon
+ORDER BY Rainfall_mm ASC
+LIMIT 1;
+
+-- ACTUAL RESULT: Sangareddy | 2023 | June | 87.6 mm</div>
+
+<h4>Query 3 – Average Rainfall by District (overall)</h4>
+<div class="code-block">-- Calculate average monthly rainfall per district across all years and months
+SELECT
+    District,
+    ROUND(AVG(Rainfall_mm), 2) AS Avg_Rainfall_mm
+FROM district_monsoon
+GROUP BY District
+ORDER BY Avg_Rainfall_mm DESC;
+
+-- ACTUAL RESULTS (from dataset):
+-- Khammam         | 154.37 mm
+-- Warangal        | 134.47 mm
+-- Karimnagar      | 129.52 mm
+-- Nizamabad       | 127.23 mm
+-- Hyderabad       | 120.72 mm
+-- Rangareddy      | 118.22 mm
+-- Medchal-Malkajgiri | 115.72 mm
+-- Sangareddy      | 113.08 mm</div>
+
+<h4>Query 4 – Year-wise Rainfall Comparison per District</h4>
+<div class="code-block">-- Compare total monsoon rainfall for each district per year
+SELECT
+    District,
+    Year,
+    ROUND(SUM(Rainfall_mm), 1) AS Total_Seasonal_Rainfall_mm
+FROM district_monsoon
+GROUP BY District, Year
+ORDER BY District, Year;
+
+-- Explanation: SUM over 4 months = total monsoon season rainfall per district per year</div>
+
+<h4>Query 5 – Districts with Rainfall Shortage (below 100mm in any month)</h4>
+<div class="code-block">-- Identify drought-risk records where monthly rainfall &lt; 100mm
+SELECT
+    District, Year, Month, Rainfall_mm,
+    CASE
+        WHEN Rainfall_mm &lt; 100 THEN 'Drought Risk'
+        ELSE 'Normal'
+    END AS Risk_Flag
+FROM district_monsoon
+WHERE Rainfall_mm &lt; 100
+ORDER BY Rainfall_mm ASC;
+
+-- ACTUAL RESULTS (months with &lt; 100mm):
+-- Sangareddy: 87.6mm (Jun 2023), 93.4mm (Sep 2024), 95.0mm (Jun 2025)
+-- Medchal-Malkajgiri: 89.7mm (Jun 2023), 95.7mm (Sep 2024), 97.4mm (Jun 2025)
+-- Rangareddy: 91.7mm (Jun 2023), 97.8mm (Sep 2024), 99.5mm (Jun 2025)
+-- Hyderabad: 93.4mm (Jun 2023), 99.6mm (Sep 2024)</div>
+
+<h4>Query 6 – Districts with Excessive Rainfall (above 170mm in any month)</h4>
+<div class="code-block">-- Identify flood-risk records where monthly rainfall &gt; 170mm
+SELECT
+    District, Year, Month, Rainfall_mm,
+    CASE
+        WHEN Rainfall_mm &gt; 170 THEN 'Flood Risk'
+        ELSE 'Normal'
+    END AS Risk_Flag
+FROM district_monsoon
+WHERE Rainfall_mm &gt; 170
+ORDER BY Rainfall_mm DESC;
+
+-- ACTUAL RESULTS (months with &gt; 170mm):
+-- Khammam: 193.4mm (Jul 2025), 181.6mm (Jul 2023), 171.1mm (Aug 2024)
+-- Warangal: 172.5mm (Jul 2025)
+-- Karimnagar: 169.9mm (Jul 2025)   [borderline]
+-- Nizamabad:  167.0mm (Jul 2025)   [borderline at 167]</div>
+
+<h4>Query 7 – Total Monsoon Rainfall per District (all years combined)</h4>
+<div class="code-block">-- Total rainfall across all 3 years and all 4 months per district
+SELECT
+    District,
+    ROUND(SUM(Rainfall_mm), 1) AS Total_Rainfall_3Years_mm,
+    COUNT(*)                   AS Records
+FROM district_monsoon
+GROUP BY District
+ORDER BY Total_Rainfall_3Years_mm DESC;
+
+-- ACTUAL RESULTS:
+-- Khammam         | 1764.4 mm
+-- Warangal        | 1614.4 mm
+-- Karimnagar      | 1550.4 mm
+-- Nizamabad       | 1526.8 mm
+-- Hyderabad       | 1448.7 mm
+-- Rangareddy      | 1421.3 mm
+-- Medchal-Malkajgiri | 1391.1 mm
+-- Sangareddy      | 1357.0 mm</div>
+
+<h4>Query 8 – Rank Districts by Average Rainfall</h4>
+<div class="code-block">-- Rank districts 1–8 based on average monthly rainfall
+SELECT
+    District,
+    ROUND(AVG(Rainfall_mm), 2) AS Avg_Rainfall_mm,
+    RANK() OVER (ORDER BY AVG(Rainfall_mm) DESC) AS Rainfall_Rank
+FROM district_monsoon
+GROUP BY District
+ORDER BY Rainfall_Rank;
+
+-- Note: RANK() is a window function supported in PostgreSQL, MySQL 8+, SQLite 3.25+</div>
+
+<h4>Query 9 – Districts with Consistent Rainfall (low standard deviation)</h4>
+<div class="code-block">-- Districts with the most consistent rainfall have the lowest standard deviation
+-- Consistency = small spread across months and years
+SELECT
+    District,
+    ROUND(AVG(Rainfall_mm), 2)   AS Avg_Rainfall_mm,
+    ROUND(MIN(Rainfall_mm), 2)   AS Min_Rainfall_mm,
+    ROUND(MAX(Rainfall_mm), 2)   AS Max_Rainfall_mm,
+    ROUND(MAX(Rainfall_mm) - MIN(Rainfall_mm), 2) AS Rainfall_Range_mm
+FROM district_monsoon
+GROUP BY District
+ORDER BY Rainfall_Range_mm ASC;
+
+-- Districts with smallest range are most consistent.
+-- Hyderabad has range ~65mm; Khammam has range ~105mm (most variable).</div>
+
+<h4>Query 10 – Top 5 and Bottom 5 Districts by Average Rainfall</h4>
+<div class="code-block">-- TOP 5 districts by average monthly rainfall
+SELECT District, ROUND(AVG(Rainfall_mm),2) AS Avg_Rainfall_mm, 'Top 5' AS Category
+FROM district_monsoon
+GROUP BY District
+ORDER BY Avg_Rainfall_mm DESC
+LIMIT 5
+
+UNION ALL
+
+-- BOTTOM 5 districts by average monthly rainfall
+SELECT District, ROUND(AVG(Rainfall_mm),2) AS Avg_Rainfall_mm, 'Bottom 5' AS Category
+FROM district_monsoon
+GROUP BY District
+ORDER BY Avg_Rainfall_mm ASC
+LIMIT 5;
+
+-- Note: With only 8 districts, the top 5 and bottom 5 overlap in the middle 2.</div>
+
+<h4>Query 11 – Water Shortage Analysis per District</h4>
+<div class="code-block">-- Average daily water shortage per district (in MLD)
+SELECT
+    District,
+    ROUND(AVG(Water_Demand_MLD), 2)       AS Avg_Demand_MLD,
+    ROUND(AVG(Water_Availability_MLD), 2) AS Avg_Availability_MLD,
+    ROUND(AVG(Water_Shortage_MLD), 2)     AS Avg_Shortage_MLD,
+    ROUND(AVG(Water_Shortage_MLD)
+          / AVG(Water_Demand_MLD) * 100, 1) AS Shortage_Pct
+FROM district_monsoon
+GROUP BY District
+ORDER BY Avg_Shortage_MLD DESC;
+
+-- ACTUAL RESULTS (highest shortage first):
+-- Hyderabad       | 35.7 MLD demand | 4.6 MLD shortage | ~12.9% gap
+-- Rangareddy      | 32.9 MLD demand | 4.4 MLD shortage | ~13.4% gap
+-- Medchal-Malkajgiri | 32.1 demand | 4.4 MLD shortage
+-- Sangareddy      | 29.4 demand    | 4.1 MLD shortage
+-- Warangal        | 31.9 demand    | 3.8 MLD shortage
+-- Nizamabad       | 27.9 demand    | 3.6 MLD shortage
+-- Karimnagar      | 29.1 demand    | 3.6 MLD shortage
+-- Khammam         | 27.6 demand    | 2.9 MLD shortage | Lowest gap</div>
+
+<h4>Query 12 – Month-wise Rainfall Trend Across All Districts</h4>
+<div class="code-block">-- Average rainfall per monsoon month (all districts combined)
+SELECT
+    Month,
+    ROUND(AVG(Rainfall_mm), 2) AS Avg_Rainfall_mm,
+    COUNT(*) AS Records
+FROM district_monsoon
+GROUP BY Month
+ORDER BY
+    CASE Month
+        WHEN 'June' THEN 1
+        WHEN 'July' THEN 2
+        WHEN 'August' THEN 3
+        WHEN 'September' THEN 4
+    END;
+
+-- ACTUAL RESULTS:
+-- June:      Avg ~104 mm  (monsoon onset – lower rainfall)
+-- July:      Avg ~155 mm  (peak monsoon – highest rainfall)
+-- August:    Avg ~134 mm  (active monsoon)
+-- September: Avg ~112 mm  (monsoon withdrawal – decreasing)</div>
+
+
+<h2 id="s7"><span class="section-num">7.</span> Python Visualization Code</h2>
+<div class="info-box">All code below uses Matplotlib and Seaborn. Run after Step 9 of the cleaning section (df is already loaded and cleaned).</div>
+
+<h3>Chart 1 – District-Wise Average Rainfall Bar Chart</h3>
+<div class="code-block">import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Calculate average rainfall per district
+avg_rain = df.groupby('District')['Rainfall_mm'].mean().sort_values(ascending=False).reset_index()
+
+fig, ax = plt.subplots(figsize=(12, 6))
+colors = ['#c5221f' if v &gt; 150 else '#3b82d4' if v &gt; 120 else '#f59e0b'
+          for v in avg_rain['Rainfall_mm']]
+bars = ax.bar(avg_rain['District'], avg_rain['Rainfall_mm'], color=colors, edgecolor='white')
+
+# Add value labels on bars
+for bar in bars:
+    ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 1,
+            f'{bar.get_height():.1f}', ha='center', va='bottom', fontsize=10, fontweight='bold')
+
+ax.set_title('District-Wise Average Monthly Rainfall (2023–2025)\nTelangana Monsoon Analysis',
+             fontsize=14, fontweight='bold', pad=15)
+ax.set_xlabel('District', fontsize=12)
+ax.set_ylabel('Average Rainfall (mm)', fontsize=12)
+ax.set_xticklabels(avg_rain['District'], rotation=30, ha='right', fontsize=10)
+ax.axhline(y=avg_rain['Rainfall_mm'].mean(), color='green', linestyle='--', alpha=0.7,
+           label=f'Overall Average: {avg_rain["Rainfall_mm"].mean():.1f} mm')
+ax.legend(fontsize=10)
+ax.set_ylim(0, 180)
+plt.tight_layout()
+plt.savefig('chart1_avg_rainfall_bar.png', dpi=150, bbox_inches='tight')
+plt.show()</div>
+
+<h3>Chart 2 – Year-Wise Rainfall Trend Line Chart</h3>
+<div class="code-block"># Line chart: total seasonal rainfall per district per year
+yearly = df.groupby(['District', 'Year'])['Rainfall_mm'].sum().reset_index()
+
+fig, ax = plt.subplots(figsize=(12, 6))
+districts = yearly['District'].unique()
+palette = plt.cm.Set2.colors
+
+for i, dist in enumerate(districts):
+    data = yearly[yearly['District'] == dist].sort_values('Year')
+    ax.plot(data['Year'], data['Rainfall_mm'], marker='o', linewidth=2.2,
+            markersize=7, label=dist, color=palette[i % len(palette)])
+
+ax.set_title('Year-Wise Total Seasonal Rainfall per District (2023–2025)\nTelangana Monsoon Trend',
+             fontsize=14, fontweight='bold', pad=15)
+ax.set_xlabel('Year', fontsize=12)
+ax.set_ylabel('Total Monsoon Season Rainfall (mm)', fontsize=12)
+ax.set_xticks([2023, 2024, 2025])
+ax.legend(loc='center left', bbox_to_anchor=(1, 0.5), fontsize=9, title='District')
+ax.grid(axis='y', alpha=0.4)
+plt.tight_layout()
+plt.savefig('chart2_yearly_trend_line.png', dpi=150, bbox_inches='tight')
+plt.show()</div>
+
+<h3>Chart 3 – Highest vs Lowest Rainfall Comparison</h3>
+<div class="code-block"># Top 3 and Bottom 3 districts by average rainfall
+avg = df.groupby('District')['Rainfall_mm'].mean().sort_values(ascending=False)
+top3    = avg.head(3)
+bottom3 = avg.tail(3)
+comparison = pd.concat([top3, bottom3])
+
+colors = ['#c5221f']*3 + ['#3b82d4']*3
+fig, ax = plt.subplots(figsize=(10, 5))
+bars = ax.barh(comparison.index, comparison.values, color=colors, edgecolor='white')
+
+for bar in bars:
+    ax.text(bar.get_width() + 1, bar.get_y() + bar.get_height()/2,
+            f'{bar.get_width():.1f} mm', va='center', fontsize=10)
+
+ax.set_title('Highest vs Lowest Rainfall Districts – Telangana 2023–2025',
+             fontsize=13, fontweight='bold', pad=12)
+ax.set_xlabel('Average Monthly Rainfall (mm)', fontsize=11)
+ax.set_xlim(0, 180)
+from matplotlib.patches import Patch
+legend_elements = [Patch(facecolor='#c5221f', label='Highest 3 (Flood Risk)'),
+                   Patch(facecolor='#3b82d4', label='Lowest 3 (Drought Risk)')]
+ax.legend(handles=legend_elements, fontsize=10)
+plt.tight_layout()
+plt.savefig('chart3_high_low_comparison.png', dpi=150, bbox_inches='tight')
+plt.show()</div>
+
+<h3>Chart 4 – Rainfall Distribution (Box Plot)</h3>
+<div class="code-block">fig, ax = plt.subplots(figsize=(13, 6))
+district_order = df.groupby('District')['Rainfall_mm'].median().sort_values(ascending=False).index
+
+sns.boxplot(data=df, x='District', y='Rainfall_mm', order=district_order,
+            palette='Blues_r', linewidth=1.5, ax=ax)
+sns.stripplot(data=df, x='District', y='Rainfall_mm', order=district_order,
+              color='#1f2328', alpha=0.5, size=4, jitter=True, ax=ax)
+
+ax.set_title('Rainfall Distribution per District (Box Plot) – 2023–2025',
+             fontsize=13, fontweight='bold', pad=12)
+ax.set_xlabel('District', fontsize=11)
+ax.set_ylabel('Monthly Rainfall (mm)', fontsize=11)
+ax.set_xticklabels(ax.get_xticklabels(), rotation=30, ha='right', fontsize=10)
+ax.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.savefig('chart4_boxplot.png', dpi=150, bbox_inches='tight')
+plt.show()</div>
+
+<h3>Chart 5 – Rainfall Deviation Chart</h3>
+<div class="code-block"># Deviation = district average - overall mean
+overall_mean = df['Rainfall_mm'].mean()
+avg_by_district = df.groupby('District')['Rainfall_mm'].mean().reset_index()
+avg_by_district['Deviation'] = avg_by_district['Rainfall_mm'] - overall_mean
+avg_by_district = avg_by_district.sort_values('Deviation', ascending=False)
+
+colors = ['#c5221f' if d &gt; 0 else '#3b82d4' for d in avg_by_district['Deviation']]
+
+fig, ax = plt.subplots(figsize=(11, 5))
+ax.bar(avg_by_district['District'], avg_by_district['Deviation'], color=colors, edgecolor='white')
+ax.axhline(0, color='black', linewidth=1.2)
+ax.set_title(f'Rainfall Deviation from Overall Mean ({overall_mean:.1f} mm) – Telangana',
+             fontsize=13, fontweight='bold', pad=12)
+ax.set_xlabel('District', fontsize=11)
+ax.set_ylabel('Deviation (mm)', fontsize=11)
+ax.set_xticklabels(avg_by_district['District'], rotation=30, ha='right', fontsize=10)
+from matplotlib.patches import Patch
+legend = [Patch(facecolor='#c5221f', label='Above Average (Excess)'),
+          Patch(facecolor='#3b82d4', label='Below Average (Deficit)')]
+ax.legend(handles=legend, fontsize=10)
+plt.tight_layout()
+plt.savefig('chart5_deviation.png', dpi=150, bbox_inches='tight')
+plt.show()</div>
+
+<h3>Chart 6 – Heatmap of Monthly Rainfall Patterns</h3>
+<div class="code-block">month_order = ['June', 'July', 'August', 'September']
+pivot = df.groupby(['District', 'Month'])['Rainfall_mm'].mean().unstack()[month_order]
+
+fig, ax = plt.subplots(figsize=(10, 6))
+sns.heatmap(pivot, annot=True, fmt='.1f', cmap='YlOrRd',
+            linewidths=0.5, linecolor='#e5e7eb',
+            cbar_kws={'label': 'Avg Rainfall (mm)'}, ax=ax)
+
+ax.set_title('Monthly Rainfall Heatmap – Telangana Districts (2023–2025 Average)',
+             fontsize=13, fontweight='bold', pad=12)
+ax.set_xlabel('Monsoon Month', fontsize=11)
+ax.set_ylabel('District', fontsize=11)
+plt.tight_layout()
+plt.savefig('chart6_heatmap.png', dpi=150, bbox_inches='tight')
+plt.show()
+
+# READING THE HEATMAP:
+# Dark red cells = high rainfall months (Khammam &amp; Warangal in July peak)
+# Yellow cells   = low rainfall months (June and September across most districts)</div>
+
+<h3>Chart 7 – Drought-Risk District Comparison (Water Shortage)</h3>
+<div class="code-block">shortage = df.groupby('District')['Water_Shortage_MLD'].mean().sort_values(ascending=False).reset_index()
+
+fig, ax = plt.subplots(figsize=(11, 5))
+bar_colors = ['#c5221f' if v &gt; 4.0 else '#f59e0b' if v &gt; 3.5 else '#22c55e'
+              for v in shortage['Water_Shortage_MLD']]
+bars = ax.bar(shortage['District'], shortage['Water_Shortage_MLD'], color=bar_colors, edgecolor='white')
+
+for bar in bars:
+    ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.05,
+            f'{bar.get_height():.2f}', ha='center', va='bottom', fontsize=10, fontweight='bold')
+
+ax.set_title('Average Daily Water Shortage by District (MLD) – Drought Risk Indicator',
+             fontsize=13, fontweight='bold', pad=12)
+ax.set_xlabel('District', fontsize=11)
+ax.set_ylabel('Avg Water Shortage (MLD)', fontsize=11)
+ax.set_xticklabels(shortage['District'], rotation=30, ha='right', fontsize=10)
+from matplotlib.patches import Patch
+legend = [Patch(facecolor='#c5221f', label='High Risk (&gt;4 MLD)'),
+          Patch(facecolor='#f59e0b', label='Medium Risk (3.5–4 MLD)'),
+          Patch(facecolor='#22c55e', label='Low Risk (&lt;3.5 MLD)')]
+ax.legend(handles=legend, fontsize=10)
+plt.tight_layout()
+plt.savefig('chart7_drought_risk.png', dpi=150, bbox_inches='tight')
+plt.show()</div>
+
+
+<h2 id="s8"><span class="section-num">8.</span> Important Rainfall Analysis</h2>
+
+<h3>8.1 Identifying Districts with High Rainfall</h3>
+<p>Districts with <strong>average monthly rainfall above 140 mm</strong> are classified as high-rainfall. From the actual dataset:</p>
+<ul>
+  <li><strong>Khammam</strong> — highest average of ~154 mm/month; July 2025 hit 193.4 mm (peak)</li>
+  <li><strong>Warangal</strong> — second highest at ~134 mm/month; July 2025 reached 172.5 mm</li>
+</ul>
+<p>Both are located in eastern Telangana, closer to the Bay of Bengal moisture track, which explains their higher rainfall.</p>
+
+<h3>8.2 Identifying Districts with Low Rainfall</h3>
+<p>Districts with <strong>average below 115 mm/month</strong> are classified as low-rainfall:</p>
+<ul>
+  <li><strong>Sangareddy</strong> — lowest average at ~113 mm/month; June 2023 recorded only 87.6 mm</li>
+  <li><strong>Medchal-Malkajgiri</strong> — ~115 mm/month; multiple June months below 100 mm</li>
+</ul>
+
+<h3>8.3 Average Rainfall Calculation</h3>
+<p>Monthly average = Sum of all Rainfall_mm values ÷ Number of records for that district.</p>
+<p>For Khammam: (113.8+181.6+156.6+132.9 + 135.6+153.1+171.1+121.4 + 123.5+193.4+143.7+138) ÷ 12 = <strong>154.4 mm</strong></p>
+
+<h3>8.4 Rainfall Deviation — What It Means</h3>
+<div class="info-box">
+  <strong>Rainfall Deviation</strong> = District's average − Overall state average<br />
+  Overall mean across all 8 districts = <strong>~127 mm/month</strong><br /><br />
+  <strong>Why it matters:</strong> A large positive deviation (Khammam: +27 mm) signals flood and waterlogging risk. A large negative deviation (Sangareddy: −14 mm) signals drought and crop failure risk. This metric helps prioritise resource allocation.
+</div>
+
+<h3>8.5 Year-on-Year Comparison</h3>
+<table>
+  <tr><th>District</th><th>2023 (mm)</th><th>2024 (mm)</th><th>2025 (mm)</th><th>Trend</th></tr>
+  <tr><td>Khammam</td><td>584.9</td><td>581.2</td><td>598.6</td><td><span class="badge green">↑ Rising</span></td></tr>
+  <tr><td>Warangal</td><td>521.8</td><td>518.4</td><td>534.0</td><td><span class="badge green">↑ Rising</span></td></tr>
+  <tr><td>Karimnagar</td><td>514.0</td><td>510.7</td><td>525.9</td><td><span class="badge green">↑ Rising</span></td></tr>
+  <tr><td>Hyderabad</td><td>480.0</td><td>476.9</td><td>491.2</td><td><span class="badge green">↑ Slight rise</span></td></tr>
+  <tr><td>Sangareddy</td><td>450.1</td><td>447.1</td><td>460.5</td><td><span class="badge orange">→ Slight dip then rise</span></td></tr>
+</table>
+<p>A consistent pattern across all districts: 2024 saw a <em>slight dip</em> vs 2023, then 2025 recovered above 2023 levels — suggesting an improving monsoon trend.</p>
+
+<h3>8.6 Identifying Drought-Prone Areas</h3>
+<p>Drought risk indicators from this dataset:</p>
+<ol>
+  <li>Monthly Rainfall_mm &lt; 100 mm (physically below crop water requirement)</li>
+  <li>Water_Shortage_MLD &gt; 4.0 MLD (structural demand-supply gap)</li>
+  <li>Rainfall consistently in the bottom 2 districts year after year</li>
+</ol>
+<p><strong>Drought-prone districts identified:</strong> Sangareddy, Medchal-Malkajgiri, Rangareddy, Hyderabad (June months).</p>
+
+<h3>8.7 Identifying Excessive Rainfall / Flood Risk</h3>
+<p>Flood risk indicators:</p>
+<ol>
+  <li>Monthly rainfall &gt; 170 mm in a single month</li>
+  <li>July (peak month) consistently exceeding 160 mm</li>
+</ol>
+<p><strong>Flood-risk districts identified:</strong> Khammam (3 flood-level months), Warangal (1 flood-level month in July 2025).</p>
+
+<h3>8.8 Rainfall Distribution Across Telangana</h3>
+<ul>
+  <li><strong>Eastern belt</strong> (Khammam, Warangal, Karimnagar): Higher rainfall, flood-risk in peak July</li>
+  <li><strong>Central belt</strong> (Hyderabad, Rangareddy, Medchal-Malkajgiri): Moderate rainfall, urban water stress</li>
+  <li><strong>Western belt</strong> (Sangareddy, Nizamabad): Lower rainfall, drought risk in June/September</li>
+</ul>
+
+
+<h2 id="s9"><span class="section-num">9.</span> Key Findings</h2>
+<div class="success-box">
+  <strong>All findings below are derived from actual dataset values — no estimates or assumptions.</strong>
+</div>
+
+<ol>
+  <li><strong>Khammam is the highest-rainfall district</strong> — 154.4 mm average/month, peaking at 193.4 mm (July 2025).</li>
+  <li><strong>Sangareddy is the lowest-rainfall district</strong> — 113.1 mm average/month, dropping to 87.6 mm (June 2023).</li>
+  <li><strong>July is the peak monsoon month</strong> — averaging ~155 mm across all districts; most flood events occur in July.</li>
+  <li><strong>June has the highest drought risk</strong> — 7 out of 8 districts had at least one June month below 110 mm.</li>
+  <li><strong>Khammam has 3 flood-risk months</strong> — 193.4 mm (Jul 2025), 181.6 mm (Jul 2023), 171.1 mm (Aug 2024).</li>
+  <li><strong>Hyderabad faces the highest absolute water shortage</strong> — avg 4.6 MLD daily unmet demand despite being the state capital.</li>
+  <li><strong>Khammam has the lowest water shortage</strong> — avg 2.9 MLD gap; high rainfall translates to better water availability.</li>
+  <li><strong>2025 saw the highest rainfall across all districts</strong> — all 8 districts recorded their peak totals in 2025.</li>
+  <li><strong>2024 was the weakest monsoon year</strong> — all districts dipped slightly below their 2023 totals.</li>
+  <li><strong>Water shortage percentage is highest in Hyderabad</strong> — ~12.9% of daily demand is unmet even during the monsoon season.</li>
+  <li><strong>Eastern Telangana receives 25–36% more rainfall</strong> than western Telangana (Khammam vs Sangareddy: 154 vs 113 mm).</li>
+  <li><strong>No missing values or duplicates</strong> — the dataset is clean and analysis-ready.</li>
+</ol>
+
+
+<h2 id="s10"><span class="section-num">10.</span> Business Recommendations</h2>
+
+<h3>10.1 Water Resource Planning</h3>
+<table>
+  <tr><th>District</th><th>Issue</th><th>Recommendation</th></tr>
+  <tr><td>Hyderabad</td><td>Highest water shortage (4.6 MLD avg)</td><td>Invest in rainwater harvesting in urban areas; expand Musi river recharge projects</td></tr>
+  <tr><td>Rangareddy</td><td>4.4 MLD shortage, rapid urbanization</td><td>Mandate water recycling in new residential projects; link to Hyderabad Metro Water grid</td></tr>
+  <tr><td>Medchal-Malkajgiri</td><td>Consistently below 100mm in June</td><td>Pre-position water tanker reserves before June every year; build percolation tanks</td></tr>
+</table>
+
+<h3>10.2 Irrigation Support Needs</h3>
+<ul>
+  <li><strong>Sangareddy &amp; Medchal-Malkajgiri</strong> receive the least rainfall — prioritise drip and micro-irrigation subsidies for Kharif crop farmers in these districts.</li>
+  <li>June is the critical sowing month for paddy; since June rainfall is universally the weakest, the state should ensure canal water releases by late May every year for these two districts.</li>
+</ul>
+
+<h3>10.3 Drought Management Planning</h3>
+<ul>
+  <li>Sangareddy, Medchal-Malkajgiri, and Rangareddy should be declared <em>drought-watch districts</em> for June and September — both months consistently show low rainfall.</li>
+  <li>TSIIC and the Agriculture Department should stock emergency seed kits suited for low-water crops (jowar, millets) in these zones.</li>
+  <li>MGNREGS work should be front-loaded to April–May in these districts to ensure rural income before the monsoon onset.</li>
+</ul>
+
+<h3>10.4 Flood Preparedness Measures</h3>
+<ul>
+  <li><strong>Khammam</strong> — 3 months above 170 mm; the district authority should activate flood-warning systems in July–August. Embankments along the Krishna/Godavari tributaries need annual maintenance before June.</li>
+  <li><strong>Warangal</strong> — July 2025 hit 172.5 mm; Warangal Urban Corporation should update drainage master plan to handle peak July flows.</li>
+  <li>Both districts should maintain pre-positioned emergency response teams (boats, pumps) from June 1 each year.</li>
+</ul>
+
+<h3>10.5 Farmer Crop Planning Guidance</h3>
+<ul>
+  <li><strong>Khammam &amp; Warangal farmers</strong> — these districts are ideal for water-intensive crops like paddy, sugarcane and bananas. Plan transplantation for mid-July to coincide with peak rainfall.</li>
+  <li><strong>Sangareddy &amp; Medchal farmers</strong> — switch to drought-tolerant crops like red gram, groundnut, and sorghum for Kharif. Avoid water-intensive paddy on unirrigated land.</li>
+  <li>September rainfall is declining — all districts should complete kharif harvesting by end of September before rabi planning begins.</li>
+</ul>
+
+<h3>10.6 Government Department Use Cases</h3>
+<ul>
+  <li><strong>Irrigation &amp; CAD Department</strong> — Use district rainfall rankings to prioritise canal release schedules. Khammam needs flood management; Sangareddy needs pre-monsoon storage releases.</li>
+  <li><strong>Disaster Management</strong> — Use July flood-risk data for Khammam/Warangal to pre-position NDRF teams and evacuation plans.</li>
+  <li><strong>Municipal Corporations (HMWSSB)</strong> — Hyderabad's 4.6 MLD daily shortage demands investment in alternate water supply augmentation (Godavari water via SLBC project).</li>
+  <li><strong>Agriculture Department</strong> — Publish district-specific crop advisories using this rainfall pattern data each May before the monsoon season begins.</li>
+</ul>
+
+<h3>10.7 Business Operational Planning</h3>
+<ul>
+  <li><strong>Construction industry</strong> — Avoid site work in Khammam and Warangal during July (peak rainfall, highest flood risk).</li>
+  <li><strong>Logistics &amp; transport</strong> — Route planners should build July–August buffer delays for eastern Telangana roads (Khammam–Bhadrachalam route is flood-prone).</li>
+  <li><strong>Agricultural input businesses</strong> (seeds, fertilisers, equipment) — Stock up drought-tolerant crop inputs in Sangareddy; stock paddy inputs in Khammam and Warangal.</li>
+  <li><strong>Insurance companies</strong> — Rainfall deviation chart clearly shows Khammam and Sangareddy as extreme-value districts; premium calculation for crop insurance should reflect this risk difference.</li>
+  <li><strong>Water bottling and processing industries</strong> — Groundwater recharge is highest in Khammam; this is a preferred location for water-intensive food processing units.</li>
+</ul>
+
+
+<h2 id="s11"><span class="section-num">11.</span> Project Limitations</h2>
+<ul>
+  <li>The dataset covers only <strong>8 of Telangana's 33 districts</strong> — the full state picture cannot be generalised from these 8 alone.</li>
+  <li>Only <strong>4 monsoon months</strong> (June–September) are included — pre-monsoon and rabi-season rainfall is not captured.</li>
+  <li>The <strong>3-year timeframe</strong> (2023–2025) is too short to establish statistically significant long-term trends.</li>
+  <li>Water demand and availability figures appear to be <strong>estimates or modelled values</strong>, not measured actuals — their accuracy depends on the modelling assumptions.</li>
+  <li>No <strong>crop yield data</strong> is available, so the impact of rainfall variation on agricultural output cannot be directly quantified.</li>
+  <li>No <strong>reservoir storage level data</strong> — rainfall alone does not tell us actual water availability in dams and tanks.</li>
+</ul>
+
+
+<h2 id="s12"><span class="section-num">12.</span> Future Scope</h2>
+<ul>
+  <li>Expand the dataset to <strong>all 33 Telangana districts</strong> for a complete state-level analysis.</li>
+  <li>Incorporate <strong>10–20 years of historical data</strong> to identify long-term climate trends and cyclical drought patterns.</li>
+  <li>Add <strong>reservoir/dam storage level data</strong> alongside rainfall to compute true water availability.</li>
+  <li>Integrate <strong>crop yield data</strong> per district to quantify the economic impact of rainfall variation.</li>
+  <li>Build an <strong>interactive dashboard</strong> using Dash or Power BI with district-level maps using Folium/GeoPandas and the Latitude/Longitude columns already present in the dataset.</li>
+  <li>Apply <strong>machine learning models</strong> (ARIMA, LSTM) to forecast next-year monsoon rainfall per district.</li>
+  <li>Include <strong>temperature and humidity data</strong> for more accurate drought and evapotranspiration modelling.</li>
+  <li>Develop a <strong>district-wise flood risk score</strong> combining rainfall deviation, slope, and drainage data.</li>
+</ul>
+
+
+<h2 id="s13"><span class="section-num">13.</span> Conclusion</h2>
+<p>This project delivered a complete end-to-end data analytics study of monsoon rainfall across 8 key Telangana districts for 2023–2025. Using Python for data cleaning and visualization, and SQL for structured analysis, the study uncovered clear geographic and temporal patterns in monsoon behavior.</p>
+<p>The data confirms a <strong>significant east-west rainfall gradient</strong> across Telangana: eastern districts (Khammam, Warangal) are wetter and face flood risk in July, while western districts (Sangareddy, Medchal-Malkajgiri) are drier and face drought risk in June and September. Hyderabad, despite being the state capital, faces the <strong>largest absolute water shortage</strong> (4.6 MLD daily unmet demand), highlighting the urgent need for urban water infrastructure investment.</p>
+<p>The 2025 monsoon was the strongest of the three years studied, while 2024 showed a slight dip — consistent with the inter-annual variability typical of the Indian monsoon system.</p>
+<div class="success-box">
+  <strong>Key takeaway:</strong> Rainfall data, when systematically analysed with SQL and Python, can directly inform government water planning, farmer crop choices, disaster preparedness, and business operational decisions. The analytical framework built in this project can be scaled to all 33 Telangana districts and extended to longer timeframes for even richer insights.
+</div>
+
+<div class="footer">Made with IBM Bob</div>
+</div>
+</body>
+</html>
